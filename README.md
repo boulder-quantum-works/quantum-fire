@@ -1,4 +1,4 @@
-# [quantum-fire]()
+# [quantum-fire](https://github.com/boulder-quantum-works/quantum-fire/)
 
 Quantum Fire uses soot from a flame to generate sound
 
