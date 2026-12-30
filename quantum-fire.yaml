@@ -4,7 +4,7 @@ card:
   width_mm: 88.9          # Standard US business card (3.5 in)
   height_mm: 50.8         # Standard US business card (2.0 in)
   corner_radius_mm: 3.0   # Optional rounded corners on Edge.Cuts
-  thickness_mm: 0.8       # PCBWay 0.8 mm option
+  thickness_mm: 1.6       # PCBWay 1.6 mm option
   solder_mask: black
   silkscreen: white
   surface_finish: ENEPIG
@@ -20,5 +20,41 @@ qr_codes:
 text_labels:
   - text: "BOULDER QUANTUM WORKS"
     layer: F.Cu           # Exposed ENEPIG gold text (also add to F.Mask)
-    position_mm: [ 44.0, 45.0 ]
+    position_mm: [44.0, 45.0]
     size_mm: 2.5
+
+footprints:
+  - ref: "J1"
+    value: "USB-C"
+    library: "Connector_USB"
+    footprint: "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+    position_mm: [3.2, 16.5]
+    rotation_deg: 270
+
+  - ref: "J2"
+    value: "3.5mm"
+    library: "Connector_Audio"
+    footprint: "Jack_3.5mm_CUI_SJ1-3523N_Horizontal"
+    position_mm: [7.0, 34.5]
+    rotation_deg: 270
+    
+  - ref: "U1"
+    value: "SOIC-8"
+    library: "Package_SO"
+    footprint: "SOIC-8_3.9x4.9mm_P1.27mm"
+    position_mm: [22.0, 22.0]
+    rotation_deg: 0
+
+  - ref: "R1"
+    value: "10k"
+    library: "Resistor_SMD"
+    footprint: "R_0603_1608Metric"
+    position_mm: [22.0, 31.0]
+    rotation_deg: 0
+
+  - ref: "C1"
+    value: "100nF"
+    library: "Capacitor_SMD"
+    footprint: "C_0603_1608Metric"
+    position_mm: [22.0, 34.5]
+    rotation_deg: 0
