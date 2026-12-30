@@ -1,0 +1,888 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T16:11:08",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "quantum-fire.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 12.5,
+                        "y": 13.825
+                    },
+                    "uuid": "7e6383ab-c2ed-4cdb-b8c0-0e4ce484af50"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 6.88,
+                        "y": 13.3
+                    },
+                    "uuid": "3a41ad00-89d0-4a0a-b154-c52c0b06a528"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [OSC_OUT] on F.Cu, length 2.1000 mm",
+                    "pos": {
+                        "x": 63.5,
+                        "y": 10.899999
+                    },
+                    "uuid": "8e39fa4f-155f-49cb-8cdd-5eba8e3d654a"
+                },
+                {
+                    "description": "Pad 3 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 10.7
+                    },
+                    "uuid": "056219f0-0f85-44ee-aa14-acea17d1f6f4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 12.1
+                    },
+                    "uuid": "90bd536b-f0c2-45e9-beb5-fbefcf4b3a21"
+                },
+                {
+                    "description": "Pad 3 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 10.7
+                    },
+                    "uuid": "056219f0-0f85-44ee-aa14-acea17d1f6f4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 13.5
+                    },
+                    "uuid": "a2b3deac-972f-4f98-9af4-b2e2953c0831"
+                },
+                {
+                    "description": "Pad 5 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 12.1
+                    },
+                    "uuid": "90bd536b-f0c2-45e9-beb5-fbefcf4b3a21"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 14.899999
+                    },
+                    "uuid": "5a84e928-15f5-4d2c-b4df-eea9b878b510"
+                },
+                {
+                    "description": "Pad 7 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 13.5
+                    },
+                    "uuid": "a2b3deac-972f-4f98-9af4-b2e2953c0831"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 11 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 16.299999
+                    },
+                    "uuid": "263c7d25-31e8-472e-860a-5dc6b54ab8ec"
+                },
+                {
+                    "description": "Pad 9 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 14.899999
+                    },
+                    "uuid": "5a84e928-15f5-4d2c-b4df-eea9b878b510"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 13 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 17.7
+                    },
+                    "uuid": "2aefc265-775a-44e3-8918-dfabb91bb113"
+                },
+                {
+                    "description": "Pad 11 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 16.299999
+                    },
+                    "uuid": "263c7d25-31e8-472e-860a-5dc6b54ab8ec"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 15 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 19.099999
+                    },
+                    "uuid": "042b588b-f9d9-42cd-8c89-ec3bec043abb"
+                },
+                {
+                    "description": "Pad 13 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 17.7
+                    },
+                    "uuid": "2aefc265-775a-44e3-8918-dfabb91bb113"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 17 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 20.5
+                    },
+                    "uuid": "b26fd9d4-9922-4b7e-a29e-ec38034bdadf"
+                },
+                {
+                    "description": "Pad 15 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 19.099999
+                    },
+                    "uuid": "042b588b-f9d9-42cd-8c89-ec3bec043abb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 19 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 21.9
+                    },
+                    "uuid": "58f4ffd3-7418-4ac6-b441-1a2f03dc2cf4"
+                },
+                {
+                    "description": "Pad 17 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 20.5
+                    },
+                    "uuid": "b26fd9d4-9922-4b7e-a29e-ec38034bdadf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 21 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 23.299999
+                    },
+                    "uuid": "65187943-96b4-4e14-ad2d-3d59f43fc166"
+                },
+                {
+                    "description": "Pad 19 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 21.9
+                    },
+                    "uuid": "58f4ffd3-7418-4ac6-b441-1a2f03dc2cf4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 23 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 24.7
+                    },
+                    "uuid": "c564781c-27da-49db-baa5-28ed1a27df66"
+                },
+                {
+                    "description": "Pad 21 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 23.299999
+                    },
+                    "uuid": "65187943-96b4-4e14-ad2d-3d59f43fc166"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 25 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 26.099999
+                    },
+                    "uuid": "59ef4cf4-ba2b-4680-9e3e-8ca84f52d313"
+                },
+                {
+                    "description": "Pad 23 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 24.7
+                    },
+                    "uuid": "c564781c-27da-49db-baa5-28ed1a27df66"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 27 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 27.499999
+                    },
+                    "uuid": "bcd02460-cee2-4ab9-9f05-c426b6b2ea13"
+                },
+                {
+                    "description": "Pad 25 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 26.099999
+                    },
+                    "uuid": "59ef4cf4-ba2b-4680-9e3e-8ca84f52d313"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 29 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 28.9
+                    },
+                    "uuid": "a958dbe0-b463-4734-882e-19d7c189cac2"
+                },
+                {
+                    "description": "Pad 27 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 27.499999
+                    },
+                    "uuid": "bcd02460-cee2-4ab9-9f05-c426b6b2ea13"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 31 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 30.299999
+                    },
+                    "uuid": "0b2acea2-0541-4ce0-a7b5-c0d2c16b94d3"
+                },
+                {
+                    "description": "Pad 29 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 28.9
+                    },
+                    "uuid": "a958dbe0-b463-4734-882e-19d7c189cac2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 33 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 31.7
+                    },
+                    "uuid": "faf75972-d7aa-4504-ba2e-4f443c43616a"
+                },
+                {
+                    "description": "Pad 31 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 30.299999
+                    },
+                    "uuid": "0b2acea2-0541-4ce0-a7b5-c0d2c16b94d3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 35 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 33.099999
+                    },
+                    "uuid": "df05c3e3-504d-4e2c-8701-62aa83c7816d"
+                },
+                {
+                    "description": "Pad 33 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 31.7
+                    },
+                    "uuid": "faf75972-d7aa-4504-ba2e-4f443c43616a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 37 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 34.5
+                    },
+                    "uuid": "ed3c0e77-0f76-4ea4-89b0-886f38e88c01"
+                },
+                {
+                    "description": "Pad 35 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 33.099999
+                    },
+                    "uuid": "df05c3e3-504d-4e2c-8701-62aa83c7816d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 39 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 35.9
+                    },
+                    "uuid": "f079357f-6bbd-4195-ac2b-6209a9110712"
+                },
+                {
+                    "description": "Pad 37 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 34.5
+                    },
+                    "uuid": "ed3c0e77-0f76-4ea4-89b0-886f38e88c01"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 41 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 37.3
+                    },
+                    "uuid": "7f572fc7-93c7-4346-8f01-46240533a219"
+                },
+                {
+                    "description": "Pad 39 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 35.9
+                    },
+                    "uuid": "f079357f-6bbd-4195-ac2b-6209a9110712"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 43 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 38.7
+                    },
+                    "uuid": "f118e6ef-f716-40ab-9a8a-b6e49007646f"
+                },
+                {
+                    "description": "Pad 41 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 37.3
+                    },
+                    "uuid": "7f572fc7-93c7-4346-8f01-46240533a219"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 45 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 40.099999
+                    },
+                    "uuid": "7177c385-6f17-41f1-8e2b-06ab2222220c"
+                },
+                {
+                    "description": "Pad 43 [OSC_OUT] of SENSOR1 on F.Cu",
+                    "pos": {
+                        "x": 73.825,
+                        "y": 38.7
+                    },
+                    "uuid": "f118e6ef-f716-40ab-9a8a-b6e49007646f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [OSC_OUT] on F.Cu, length 4.4600 mm",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 20.365
+                    },
+                    "uuid": "9ad29b03-ce13-431b-81ac-b5d8a66454cd"
+                },
+                {
+                    "description": "Track [V_CAP] on F.Cu, length 1.8250 mm",
+                    "pos": {
+                        "x": 23.975,
+                        "y": 21.635
+                    },
+                    "uuid": "caafe4a8-cdbe-44f0-b138-b7988203a297"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Items shorting two nets (nets V_CAP and V_REF)",
+            "items": [
+                {
+                    "description": "Track [V_CAP] on F.Cu, length 6.5900 mm",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 21.635
+                    },
+                    "uuid": "c85136fb-32ea-4bd2-9977-73581b5210b1"
+                },
+                {
+                    "description": "Via [V_REF] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 26.2,
+                        "y": 23.175
+                    },
+                    "uuid": "d31c460d-b39d-44cf-a990-debb893d6ce4"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [V_REF] on F.Cu, length 2.2413 mm",
+                    "pos": {
+                        "x": 26.2,
+                        "y": 23.175
+                    },
+                    "uuid": "9022e02e-abe4-462c-839f-492159052c50"
+                },
+                {
+                    "description": "Track [V_CAP] on F.Cu, length 6.5900 mm",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 21.635
+                    },
+                    "uuid": "c85136fb-32ea-4bd2-9977-73581b5210b1"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [OSC_OUT] on F.Cu, length 2.3000 mm",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 24.825
+                    },
+                    "uuid": "8ae9b419-399f-4e80-b2b1-3359208d21d6"
+                },
+                {
+                    "description": "Track [V_CAP] on F.Cu, length 6.5900 mm",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 21.635
+                    },
+                    "uuid": "c85136fb-32ea-4bd2-9977-73581b5210b1"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [AUDIO_TIP] on F.Cu, length 11.7000 mm",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 41.2
+                    },
+                    "uuid": "72113ac4-a7dd-4d7e-81ef-f73b6aa817b0"
+                },
+                {
+                    "description": "NPTH pad of J2",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 34.5
+                    },
+                    "uuid": "9654f9f6-d3f6-4863-a30f-5794a8b9f2f7"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Via [OSC_OUT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 25.5
+                    },
+                    "uuid": "0d399eda-62ca-4b9e-addd-ff784b6d9f8e"
+                },
+                {
+                    "description": "Track [V_CAP] on F.Cu, length 6.5900 mm",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 21.635
+                    },
+                    "uuid": "c85136fb-32ea-4bd2-9977-73581b5210b1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and 5V)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 8.18,
+                        "y": 13.3
+                    },
+                    "uuid": "5c614837-ee90-4a13-8783-c364eeda114e"
+                },
+                {
+                    "description": "Track [5V] on B.Cu, length 3.6000 mm",
+                    "pos": {
+                        "x": 8.199999,
+                        "y": 14.1
+                    },
+                    "uuid": "ba265b83-4b25-4f0c-b0e6-a9247557e13e"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [AUDIO_TIP] on B.Cu, length 13.7000 mm",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 27.5
+                    },
+                    "uuid": "f9fc7838-a7e8-4001-bfa4-7ddf9fa64ef9"
+                },
+                {
+                    "description": "NPTH pad of J2",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 34.5
+                    },
+                    "uuid": "9654f9f6-d3f6-4863-a30f-5794a8b9f2f7"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [V_REF] on F.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 26.2,
+                        "y": 23.175
+                    },
+                    "uuid": "6b37b15a-1dfd-4ba8-af93-9f214fb11774"
+                },
+                {
+                    "description": "Track [V_CAP] on F.Cu, length 6.5900 mm",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 21.635
+                    },
+                    "uuid": "c85136fb-32ea-4bd2-9977-73581b5210b1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Track [AUDIO_TIP] on F.Cu, length 12.0000 mm",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 27.5
+                    },
+                    "uuid": "9ad778b4-2e1f-4df0-abee-866919d69307"
+                },
+                {
+                    "description": "NPTH pad of J2",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 34.5
+                    },
+                    "uuid": "9654f9f6-d3f6-4863-a30f-5794a8b9f2f7"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad B1 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 6.88,
+                        "y": 19.7
+                    },
+                    "uuid": "b52d4110-af83-44cb-9081-6166de3d29ac"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 5.805,
+                        "y": 19.39
+                    },
+                    "uuid": "6421f24e-9974-4fe1-af18-3c3ea89d1906"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad A12 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 6.88,
+                        "y": 19.7
+                    },
+                    "uuid": "fa248461-9f5e-4602-893b-ea927ed4961b"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 5.805,
+                        "y": 19.39
+                    },
+                    "uuid": "6421f24e-9974-4fe1-af18-3c3ea89d1906"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad A1 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 6.88,
+                        "y": 13.3
+                    },
+                    "uuid": "5ceed7d0-271c-4636-aebe-3b14fd4d23c5"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 5.805,
+                        "y": 13.61
+                    },
+                    "uuid": "7ae40cf5-f0d6-48bb-94b4-75e2411606ba"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+            "items": [
+                {
+                    "description": "Pad B12 [GND] of J1 on F.Cu",
+                    "pos": {
+                        "x": 6.88,
+                        "y": 13.3
+                    },
+                    "uuid": "75b72ab2-fc4d-4a0a-98c6-eb21c08d4182"
+                },
+                {
+                    "description": "NPTH pad of J1",
+                    "pos": {
+                        "x": 5.805,
+                        "y": 13.61
+                    },
+                    "uuid": "7ae40cf5-f0d6-48bb-94b4-75e2411606ba"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}
