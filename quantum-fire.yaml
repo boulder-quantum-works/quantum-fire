@@ -1,0 +1,24 @@
+card:
+  name: quantum-fire
+  output_pcb: quantum-fire.kicad_pcb
+  width_mm: 88.9          # Standard US business card (3.5 in)
+  height_mm: 50.8         # Standard US business card (2.0 in)
+  corner_radius_mm: 3.0   # Optional rounded corners on Edge.Cuts
+  thickness_mm: 0.8       # PCBWay 0.8 mm option
+  solder_mask: black
+  silkscreen: white
+  surface_finish: ENEPIG
+
+qr_codes:
+  - url: "https://github.com/boulder-quantum-works/quantum-fire"
+    header: "QUANTUM FIRE"
+    position_mm: [44.45, 25.4]
+    size_mm: 24.0
+    circle_diameter_ratio: 0.84
+    invert_gold: true     # Solid ENEPIG gold square with black mask dots
+
+text_labels:
+  - text: "BOULDER QUANTUM WORKS"
+    layer: F.Cu           # Exposed ENEPIG gold text (also add to F.Mask)
+    position_mm: [ 44.0, 45.0 ]
+    size_mm: 2.5

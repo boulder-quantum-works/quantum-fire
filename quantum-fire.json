@@ -1,0 +1,9 @@
+{
+  "@context": { "@vocab": "https://schema.org/" },
+  "json":"https://raw.githubusercontent.com/boulder-quantum-works/quantum-fire/refs/heads/main/quantum-fire.json",
+  "yaml":"https://raw.githubusercontent.com/boulder-quantum-works/quantum-fire/refs/heads/main/quantum-fire.yaml",  
+  "py":"https://raw.githubusercontent.com/boulder-quantum-works/quantum-fire/refs/heads/main/quantum-fire.py",
+  "php":"https://raw.githubusercontent.com/boulder-quantum-works/quantum-fire/refs/heads/main/quantum-fire.php",
+  "repository_url":"https://github.com/boulder-quantum-works/quantum-fire",
+  "files":["quantum-fire.php","quantum-fire.json","quantum-fire.yaml","quantum-fire.py","index.html","README.md","editor.html","list-files.php","load-file.php","save-file.php","php.js"]
+}
