@@ -407,10 +407,26 @@ def add_footprints(board: pcbnew.BOARD, footprints_cfg: list[dict]) -> None:
         ref_field = footprint.Reference()
         val_field = footprint.Value()
         val_field.SetLayer(pcbnew.F_SilkS)
-        val_field.SetPosition(ref_field.GetPosition())
-        val_field.SetTextAngle(ref_field.GetTextAngle())
-        val_field.SetTextSize(ref_field.GetTextSize())
-        val_field.SetTextThickness(ref_field.GetTextThickness())
+
+        if "label_size_mm" in cfg:
+            sz = float(cfg["label_size_mm"])
+            val_field.SetTextSize(pcbnew.VECTOR2I(to_kicad_units(sz), to_kicad_units(sz)))
+            val_field.SetTextThickness(to_kicad_units(sz * TEXT_THICKNESS_RATIO))
+        else:
+            val_field.SetTextSize(ref_field.GetTextSize())
+            val_field.SetTextThickness(ref_field.GetTextThickness())
+
+        if "label_offset_mm" in cfg:
+            dx, dy = map(float, cfg["label_offset_mm"])
+            val_field.SetPosition(pcbnew.VECTOR2I(to_kicad_units(pos_x + dx), to_kicad_units(pos_y + dy)))
+        else:
+            val_field.SetPosition(ref_field.GetPosition())
+
+        if "label_rotation_deg" in cfg:
+            val_field.SetTextAngle(pcbnew.EDA_ANGLE(float(cfg["label_rotation_deg"]), pcbnew.DEGREES_T))
+        else:
+            val_field.SetTextAngle(ref_field.GetTextAngle())
+
         val_field.SetVisible(True)
         ref_field.SetVisible(False)
 
