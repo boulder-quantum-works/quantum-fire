@@ -348,6 +348,38 @@ def add_qr_codes(board: pcbnew.BOARD, qr_codes_cfg: list[dict]) -> None:
             )
 
 
+def _point_in_polygon(pt: tuple[float, float], poly: list[tuple[float, float]]) -> bool:
+    x, y = pt
+    inside = False
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-12) + x1):
+            inside = not inside
+    return inside
+
+
+def _signed_area(poly: list[tuple[float, float]]) -> float:
+    area = 0.0
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        area += x1 * y2 - x2 * y1
+    return area * 0.5
+
+
+def _clean_polygon(poly: list[tuple[float, float]], min_dist: float = 0.04) -> list[tuple[float, float]]:
+    cleaned: list[tuple[float, float]] = []
+    for pt in poly:
+        if not cleaned or math.hypot(pt[0] - cleaned[-1][0], pt[1] - cleaned[-1][1]) >= min_dist:
+            cleaned.append(pt)
+    if len(cleaned) > 1 and math.hypot(cleaned[0][0] - cleaned[-1][0], cleaned[0][1] - cleaned[-1][1]) < min_dist:
+        cleaned.pop()
+    return cleaned
+
+
 def add_svg_logos(board: pcbnew.BOARD, logos_cfg: list[dict]) -> None:
     for cfg in logos_cfg:
         paths, _ = svg2paths(cfg["file"])
@@ -371,15 +403,47 @@ def add_svg_logos(board: pcbnew.BOARD, logos_cfg: list[dict]) -> None:
         src_center_x = (min(x_coords) + max(x_coords)) / 2.0
         src_center_y = (min(y_coords) + max(y_coords)) / 2.0
         dst_center_x, dst_center_y = map(float, cfg["position_mm"])
+        layer_name = cfg.get("layer", "F.Cu")
+        mirror_x = -1.0 if layer_name in ("B.Cu", "B.SilkS", "B.Mask", "B.Paste") else 1.0
 
-        target_layers = (pcbnew.F_Cu, pcbnew.F_Mask) if cfg.get("layer", "F.Cu") == "F.Cu" else (resolve_layer(cfg["layer"]),)
+        transformed_polys: list[list[tuple[float, float]]] = []
         for poly in polygons:
-            transformed = [
-                (dst_center_x + (x_val - src_center_x) * scale, dst_center_y + (y_val - src_center_y) * scale)
+            pts = [
+                (dst_center_x + mirror_x * (x_val - src_center_x) * scale, dst_center_y + (y_val - src_center_y) * scale)
                 for x_val, y_val in poly
             ]
-            for layer in target_layers:
-                add_filled_polygon(board, layer, transformed)
+            pts = _clean_polygon(pts, min_dist=0.04)
+            if len(pts) >= 3 and abs(_signed_area(pts)) > 1e-4:
+                transformed_polys.append(pts)
+
+        transformed_polys.sort(key=lambda p: abs(_signed_area(p)), reverse=True)
+        parents: list[int | None] = []
+        depths: list[int] = []
+        for idx, poly in enumerate(transformed_polys):
+            sample_pt = poly[0]
+            parent_idx = None
+            for prev_idx in range(idx - 1, -1, -1):
+                if _point_in_polygon(sample_pt, transformed_polys[prev_idx]):
+                    parent_idx = prev_idx
+                    break
+            parents.append(parent_idx)
+            depths.append(0 if parent_idx is None else depths[parent_idx] + 1)
+
+        target_layers = (pcbnew.F_Cu, pcbnew.F_Mask) if layer_name == "F.Cu" else (resolve_layer(layer_name),)
+        for idx, poly in enumerate(transformed_polys):
+            if depths[idx] % 2 == 0:
+                outer = list(reversed(poly)) if _signed_area(poly) < 0 else poly
+                child_holes = []
+                for c, p in enumerate(parents):
+                    if p == idx:
+                        h = transformed_polys[c]
+                        h_cw = list(reversed(h)) if _signed_area(h) > 0 else h
+                        child_holes.append(h_cw)
+                for layer in target_layers:
+                    if layer == pcbnew.F_Mask and layer_name == "F.Cu":
+                        add_filled_polygon(board, layer, outer)
+                    else:
+                        add_filled_polygon(board, layer, outer, holes=child_holes)
 
 
 def add_footprints(board: pcbnew.BOARD, footprints_cfg: list[dict]) -> None:
