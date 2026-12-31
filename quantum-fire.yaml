@@ -27,8 +27,8 @@ qr_codes:
 svg_logos:
   - file: "wurrm.svg"
     layer: F.Cu
-    position_mm: [22.0, 5.2]
-    width_mm: 19.0
+    position_mm: [22.0, 5.1]
+    width_mm: 21.5
 
 text_labels:
   - text: "WWW.WURRM.COM"
@@ -38,16 +38,16 @@ text_labels:
     align: center
   - text: "BOULDER QUANTUM WORKS"
     layer: F.Cu
-    position_mm: [47.5, 46.5]
-    size_mm: 2.3
+    position_mm: [47.5, 47.4]
+    size_mm: 2.2
   - text: "SENSOR"
     layer: F.SilkS
     position_mm: [74.5, 8.2]
     size_mm: 1.4
   - text: "https://doi.org/10.5281/zenodo.25818620"
     layer: F.Cu
-    position_mm: [47.5, 42.3]
-    size_mm: 1.85
+    position_mm: [46.5, 42.7]
+    size_mm: 2.1
     align: center
     
 interdigitated_sensors:
