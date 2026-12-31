@@ -238,7 +238,8 @@ def add_soot_sensor(board: pcbnew.BOARD, cfg: dict) -> tuple[tuple[float, float]
     add_exposed_rect_pad(fp, "1", left_net, (left_bus_x, cy), (bus_w, h))
     add_exposed_rect_pad(fp, "2", right_net, (right_bus_x, cy), (bus_w, h))
 
-    finger_len = w - 2.0 * bus_w - gap
+    overlap = bus_w * 0.5
+    finger_len = w - 2.0 * bus_w - gap + overlap
     pitch = fw + gap
     num_fingers = int((h - fw) // pitch) + 1
     y_start = cy - ((num_fingers - 1) * pitch) / 2.0
@@ -247,10 +248,10 @@ def add_soot_sensor(board: pcbnew.BOARD, cfg: dict) -> tuple[tuple[float, float]
     for i in range(num_fingers):
         fy = y_start + i * pitch
         if i % 2 == 0:
-            fx = x_left + bus_w + finger_len / 2.0
+            fx = x_left + bus_w - overlap + finger_len / 2.0
             add_exposed_rect_pad(fp, str(pad_idx), left_net, (fx, fy), (finger_len, fw))
         else:
-            fx = x_right - bus_w - finger_len / 2.0
+            fx = x_right - bus_w + overlap - finger_len / 2.0
             add_exposed_rect_pad(fp, str(pad_idx), right_net, (fx, fy), (finger_len, fw))
         pad_idx += 1
 
@@ -371,11 +372,8 @@ def add_footprints(board: pcbnew.BOARD, footprints_cfg: list[dict]) -> dict[str,
         fp.SetPosition(pcbnew.VECTOR2I(mm(x_mm), mm(y_mm)))
 
         rot = float(item.get("rotation_deg", 0.0))
-        if rot == 90.0 and ref in {"R1", "R2", "R3", "R4", "R5", "C1", "C2"}:
-            rot = 270.0
         fp.SetOrientationDegrees(rot)
 
-        # Hide reference designator and print component value on F.SilkS in its place
         ref_field = fp.Reference()
         val_field = fp.Value()
         val_field.SetLayer(pcbnew.F_SilkS)
@@ -386,7 +384,6 @@ def add_footprints(board: pcbnew.BOARD, footprints_cfg: list[dict]) -> dict[str,
         val_field.SetVisible(True)
         ref_field.SetVisible(False)
 
-        # Strip footprint-internal Edge.Cuts graphics (e.g. J2 notch) so board outline stays closed for 3D render
         for item_geom in list(fp.GraphicalItems()):
             if item_geom.GetLayer() == pcbnew.Edge_Cuts:
                 fp.Remove(item_geom)
@@ -437,94 +434,95 @@ def route_oscillator(
     net_vref = get_or_create_net(board, "V_REF")
     net_vcap = get_or_create_net(board, "V_CAP")
     net_out = get_or_create_net(board, "OSC_OUT")
-    net_unused = get_or_create_net(board, "U1_UNUSED_OUT")
     net_tip = get_or_create_net(board, "AUDIO_TIP")
     net_agnd = get_or_create_net(board, "AUDIO_GND")
 
-    # 1. USB-C CC1 & CC2 -> R4(1) & R5(1)
+    # 1. USB-C CC1 & CC2 -> R4(1) & R5(1) on F.Cu
     cc1_p = pad_xy(fps["J1"], "A5")
     cc2_p = pad_xy(fps["J1"], "B5")
     r4_1 = pad_xy(fps["R4"], "1")
     r5_1 = pad_xy(fps["R5"], "1")
-    add_track(board, net_cc1, [cc1_p, (9.2, cc1_p[1]), (9.2, r4_1[1]), r4_1], pcbnew.F_Cu, 0.25)
-    add_track(board, net_cc2, [cc2_p, (9.2, cc2_p[1]), (9.2, r5_1[1]), r5_1], pcbnew.F_Cu, 0.25)
+    add_track(board, net_cc1, [cc1_p, (9.4, cc1_p[1]), (9.4, r4_1[1]), r4_1], pcbnew.F_Cu, 0.25)
+    add_track(board, net_cc2, [cc2_p, (9.4, cc2_p[1]), (9.4, r5_1[1]), r5_1], pcbnew.F_Cu, 0.25)
 
-    # 2. USB-C VBUS (5V) -> B.Cu bus -> C1(1), R1(1), U1(8)
+    # 2. USB-C VBUS (5V) -> Top Rail -> C1(1), U1(8), R1(1)
     vbus_pads = sorted(pads_by_net(fps["J1"], "5V"), key=lambda p: p[1])
     for vp in vbus_pads:
-        add_track(board, net_5v, [vp, (8.2, vp[1])], pcbnew.F_Cu, 0.35)
-        add_via(board, net_5v, (8.2, vp[1]))
-    add_track(board, net_5v, [(8.2, vbus_pads[0][1]), (8.2, vbus_pads[1][1])], pcbnew.B_Cu, 0.4)
-    add_track(board, net_5v, [(8.2, 14.1), (8.2, 10.5), (16.5, 10.5)], pcbnew.B_Cu, 0.4)
-    add_via(board, net_5v, (16.5, 10.5))
+        add_track(board, net_5v, [vp, (8.6, vp[1])], pcbnew.F_Cu, 0.3)
+        add_via(board, net_5v, (8.6, vp[1]))
+    add_track(board, net_5v, [(8.6, vbus_pads[1][1]), (8.6, vbus_pads[0][1]), (8.6, 10.2), (15.5, 10.2)], pcbnew.B_Cu, 0.35)
+    add_via(board, net_5v, (15.5, 10.2))
 
     c1_1 = pad_xy(fps["C1"], "1")
-    r1_1 = pad_xy(fps["R1"], "1")
     u1_8 = pad_xy(fps["U1"], "8")
-    add_track(board, net_5v, [(16.5, 10.5), c1_1], pcbnew.F_Cu, 0.35)
-    add_track(board, net_5v, [(16.5, 10.5), (27.5, 10.5), r1_1], pcbnew.F_Cu, 0.35)
-    add_track(board, net_5v, [(16.5, 10.5), (23.975, 10.5), u1_8], pcbnew.F_Cu, 0.3)
+    r1_1 = pad_xy(fps["R1"], "1")
+    add_track(board, net_5v, [(15.5, 10.2), c1_1], pcbnew.F_Cu, 0.3)
+    add_track(board, net_5v, [(15.5, 10.2), (23.5, 10.2), u1_8], pcbnew.F_Cu, 0.3)
+    add_track(board, net_5v, [(23.5, 10.2), (28.0, 10.2), r1_1], pcbnew.F_Cu, 0.3)
 
-    # 3. Unused Op-Amp Unity Follower: U1(1) -> U1(2)
-    u1_1 = pad_xy(fps["U1"], "1")
-    u1_2 = pad_xy(fps["U1"], "2")
-    add_track(board, net_unused, [u1_1, u1_2], pcbnew.F_Cu, 0.25)
+    # 3. U1 Pins 1, 2, 3 left unconnected (floating, matching cardboard prototype)
 
-    # 4. V_REF (2.5V Divider + Hysteresis): R1(2) -> R2(1) -> R3(1) -> U1(5) & U1(3)
+    # 4. V_REF (2.5V Divider + Hysteresis): R1(2) -> R2(1) -> B.Cu -> U1(5) & R3(1)
     r1_2 = pad_xy(fps["R1"], "2")
     r2_1 = pad_xy(fps["R2"], "1")
     r3_1 = pad_xy(fps["R3"], "1")
     u1_5 = pad_xy(fps["U1"], "5")
-    u1_3 = pad_xy(fps["U1"], "3")
-    add_track(board, net_vref, [r1_2, r2_1], pcbnew.F_Cu, 0.25)
-    add_track(board, net_vref, [r2_1, (26.2, r2_1[1])], pcbnew.F_Cu, 0.25)
-    add_via(board, net_vref, (26.2, r2_1[1]))
-    add_via(board, net_vref, (26.2, r3_1[1]))
-    add_track(board, net_vref, [(26.2, r2_1[1]), (26.2, r3_1[1])], pcbnew.B_Cu, 0.25)
-    add_track(board, net_vref, [(26.2, r3_1[1]), r3_1], pcbnew.F_Cu, 0.25)
-    add_track(board, net_vref, [(26.2, r3_1[1]), u1_5], pcbnew.F_Cu, 0.25)
-    add_via(board, net_vref, (17.2, 21.635))
-    add_track(board, net_vref, [(26.2, r2_1[1]), (17.2, r2_1[1]), (17.2, 21.635)], pcbnew.B_Cu, 0.25)
-    add_track(board, net_vref, [(17.2, 21.635), u1_3], pcbnew.F_Cu, 0.25)
 
-    # 5. OSC_OUT: U1(7) -> R3(2) & Soot Sensor Left Bus
+    add_track(board, net_vref, [r1_2, r2_1], pcbnew.F_Cu, 0.25)
+    add_track(board, net_vref, [r2_1, (26.8, r2_1[1])], pcbnew.F_Cu, 0.25)
+    add_via(board, net_vref, (26.8, r2_1[1]))
+
+    # U1(5) drops to B.Cu at (22.975, 22.3) (above V_CAP's y=23.3 cross-under)
+    add_via(board, net_vref, (22.975, 22.3))
+    add_track(board, net_vref, [u1_5, (22.975, 22.3)], pcbnew.F_Cu, 0.25)
+
+    # R3(1) drops to B.Cu at (24.375, 24.1) (below V_CAP's y=23.3 cross-under)
+    add_via(board, net_vref, (24.375, 24.1))
+    add_track(board, net_vref, [r3_1, (24.375, 24.1)], pcbnew.F_Cu, 0.25)
+
+    # Connect V_REF vias on B.Cu
+    add_track(board, net_vref, [(26.8, r2_1[1]), (26.8, 22.3), (22.975, 22.3), (22.975, 24.1), (24.375, 24.1)], pcbnew.B_Cu, 0.25)
+
+    # 5. OSC_OUT: U1(7) -> R3(2) -> via -> B.Cu -> SENSOR1
     u1_7 = pad_xy(fps["U1"], "7")
     r3_2 = pad_xy(fps["R3"], "2")
     s_left_top, s_right_bot = sensor_feeds
-    add_track(board, net_out, [u1_7, (25.2, u1_7[1]), (25.2, r3_2[1]), r3_2], pcbnew.F_Cu, 0.25)
-    add_via(board, net_out, (25.2, 25.5))
-    add_via(board, net_out, (30.5, 25.5))
-    add_track(board, net_out, [(25.2, r3_2[1]), (25.2, 25.5)], pcbnew.F_Cu, 0.25)
-    add_track(board, net_out, [(25.2, 25.5), (30.5, 25.5), (30.5, 8.5), (63.5, 8.5), (63.5, s_left_top[1])], pcbnew.B_Cu, 0.3)
+    add_track(board, net_out, [u1_7, (r3_2[0], u1_7[1]), r3_2], pcbnew.F_Cu, 0.25)
+    add_via(board, net_out, (29.8, r3_2[1]))
+    add_track(board, net_out, [r3_2, (29.8, r3_2[1])], pcbnew.F_Cu, 0.25)
+    add_track(board, net_out, [(29.8, r3_2[1]), (29.8, 8.5), (63.5, 8.5), (63.5, s_left_top[1])], pcbnew.B_Cu, 0.3)
     add_via(board, net_out, (63.5, s_left_top[1]))
     add_track(board, net_out, [(63.5, s_left_top[1]), s_left_top], pcbnew.F_Cu, 0.3)
 
-    # 6. V_CAP: U1(6) -> C2(1) -> C3(2) & Soot Sensor Right Bus
+    # 6. V_CAP: U1(6) -> C2(1) & C3(2) -> via -> B.Cu -> SENSOR1
     u1_6 = pad_xy(fps["U1"], "6")
     c2_1 = pad_xy(fps["C2"], "1")
     c3_2 = pad_xy(fps["C3"], "2")
-    add_track(board, net_vcap, [u1_6, (25.8, u1_6[1]), (25.8, c2_1[1]), c2_1], pcbnew.F_Cu, 0.25)
-    add_track(board, net_vcap, [c2_1, (22.0, c2_1[1]), (22.0, c3_2[1]), c3_2], pcbnew.F_Cu, 0.25)
-    add_via(board, net_vcap, (25.8, 39.5))
-    add_track(board, net_vcap, [(25.8, c2_1[1]), (25.8, 39.5)], pcbnew.F_Cu, 0.25)
-    add_track(board, net_vcap, [(25.8, 39.5), (64.5, 39.5), (64.5, 42.0), (s_right_bot[0], 42.0), s_right_bot], pcbnew.B_Cu, 0.3)
+    add_track(board, net_vcap, [u1_6, (24.5, u1_6[1]), (24.5, 23.3), (21.6, 23.3), (21.6, c2_1[1]), c2_1], pcbnew.F_Cu, 0.25)
+    add_track(board, net_vcap, [(21.6, c2_1[1]), (21.6, c3_2[1]), c3_2], pcbnew.F_Cu, 0.25)
+    add_via(board, net_vcap, (21.6, 39.5))
+    add_track(board, net_vcap, [(21.6, c3_2[1]), (21.6, 39.5)], pcbnew.F_Cu, 0.25)
+    add_track(board, net_vcap, [(21.6, 39.5), (64.5, 39.5), (64.5, 42.0), (s_right_bot[0], 42.0)], pcbnew.B_Cu, 0.3)
     add_via(board, net_vcap, (s_right_bot[0], 42.0))
     add_track(board, net_vcap, [(s_right_bot[0], 42.0), s_right_bot], pcbnew.F_Cu, 0.3)
 
-    # 7. AC-Coupled Audio Out: C3(1) -> J2 Tip (T, R) & C4(1) -> J2 Sleeve (S)
+    # 7. AC-Coupled Audio Out:
     c3_1 = pad_xy(fps["C3"], "1")
     c4_1 = pad_xy(fps["C4"], "1")
     j2_s = pad_xy(fps["J2"], "S")
     j2_t = pad_xy(fps["J2"], "T")
     j2_r = pad_xy(fps["J2"], "R")
-    add_track(board, net_tip, [c3_1, (15.5, c3_1[1]), (15.5, 27.5), (12.0, 27.5), j2_t], pcbnew.F_Cu, 0.35)
-    add_via(board, net_tip, (12.0, 27.5))
-    add_via(board, net_tip, (12.0, 41.2))
-    add_track(board, net_tip, [(12.0, 27.5), (12.0, 41.2)], pcbnew.B_Cu, 0.35)
-    add_track(board, net_tip, [(12.0, 41.2), j2_r], pcbnew.F_Cu, 0.35)
-    add_track(board, net_agnd, [c4_1, (15.5, c4_1[1]), (15.5, 36.8), (7.0, 36.8), j2_s], pcbnew.F_Cu, 0.35)
 
-    # 8. Ground Vias -> stitched to B.Cu GND copper pour
+    add_track(board, net_tip, [c3_1, (14.8, c3_1[1]), (14.8, j2_t[1]), j2_t], pcbnew.F_Cu, 0.35)
+    add_track(board, net_tip, [(14.8, j2_t[1]), (14.8, j2_r[1]), j2_r], pcbnew.F_Cu, 0.35)
+
+    add_track(board, net_agnd, [c4_1, (16.2, c4_1[1])], pcbnew.F_Cu, 0.35)
+    add_via(board, net_agnd, (16.2, c4_1[1]))
+    add_via(board, net_agnd, (j2_s[0], 31.8))
+    add_track(board, net_agnd, [(16.2, c4_1[1]), (16.2, 31.8), (j2_s[0], 31.8)], pcbnew.B_Cu, 0.35)
+    add_track(board, net_agnd, [(j2_s[0], 31.8), j2_s], pcbnew.F_Cu, 0.35)
+
+    # 8. Ground Vias -> tucked neatly under U1(4) (x=19.5) and beside passive GND pads
     gnd_pads = [
         *pads_by_net(fps["J1"], "GND"),
         pad_xy(fps["R4"], "2"),
@@ -535,17 +533,25 @@ def route_oscillator(
         pad_xy(fps["C2"], "2"),
         pad_xy(fps["C4"], "2"),
     ]
+    u1_4_xy = pad_xy(fps["U1"], "4")
     for gx, gy in gnd_pads:
-        vx = gx + (1.1 if gx > 10.0 else 1.3)
+        if math.isclose(gx, u1_4_xy[0], abs_tol=1e-3) and math.isclose(gy, u1_4_xy[1], abs_tol=1e-3):
+            vx = 19.5  # tucked cleanly under U1 body instead of sticking out on the left
+        else:
+            vx = gx + (1.1 if gx > 10.0 else 0.82)
         add_via(board, net_gnd, (vx, gy))
-        add_track(board, net_gnd, [(gx, gy), (vx, gy)], pcbnew.F_Cu, 0.3)
+        add_track(board, net_gnd, [(gx, gy), (vx, gy)], pcbnew.F_Cu, 0.25)
+
+    # Extra GND stitching vias kept well clear of the QR code (QR left edge is at x=32.45)
+    for svx, svy in [(13.5, 25.0), (19.5, 39.5), (31.0, 25.0)]:
+        add_via(board, net_gnd, (svx, svy))
 
     # 9. B.Cu Ground Pour with matching rounded corners
     zone = pcbnew.ZONE(board)
     zone.SetLayer(pcbnew.B_Cu)
     zone.SetNet(net_gnd)
     zone.SetMinThickness(mm(0.2))
-    zone.SetLocalClearance(mm(0.25))
+    zone.SetLocalClearance(mm(0.2))
     zone.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     outline = zone.Outline()
     outline.NewOutline()
@@ -570,8 +576,32 @@ def route_oscillator(
 
 def write_board_with_stackup(board: pcbnew.BOARD, pcb_path: Path, card_cfg: dict) -> None:
     thickness = float(card_cfg.get("thickness_mm", 1.6))
-    board.GetDesignSettings().SetBoardThickness(mm(thickness))
+    ds = board.GetDesignSettings()
+    ds.SetBoardThickness(mm(thickness))
+    ds.m_TrackMinWidth = mm(0.15)
+    ds.m_ViasMinSize = mm(0.5)
+    ds.m_ViasMinDrill = mm(0.25)
+    ds.m_HoleClearance = mm(0.15)
+    ds.m_HoleToHoleMin = mm(0.25)
+
     pcbnew.SaveBoard(str(pcb_path), board)
+
+    pro_path = pcb_path.with_suffix(".kicad_pro")
+    pro_data = {
+        "board": {
+            "design_settings": {
+                "rules": {
+                    "min_clearance": 0.15,
+                    "min_track_width": 0.15,
+                    "min_via_diameter": 0.5,
+                    "min_via_drill": 0.25,
+                    "min_hole_clearance": 0.15,
+                    "min_hole_to_hole": 0.25,
+                }
+            }
+        }
+    }
+    pro_path.write_text(json.dumps(pro_data, indent=2), encoding="utf-8")
 
     dielectric = round(thickness - 0.07, 4)
     raw_mask = str(card_cfg.get("solder_mask", "black")).strip().lower()

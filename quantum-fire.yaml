@@ -70,7 +70,7 @@ footprints:
     value: "3.5mm"
     library: "Connector_Audio"
     footprint: "Jack_3.5mm_CUI_SJ1-3523N_Horizontal"
-    position_mm: [7.0, 34.5]
+    position_mm: [7.0, 35.0]
     rotation_deg: 270
     pads:
       "S": "AUDIO_GND"
@@ -81,12 +81,9 @@ footprints:
     value: "LM358"
     library: "Package_SO"
     footprint: "SOIC-8_3.9x4.9mm_P1.27mm"
-    position_mm: [21.5, 21.0]
+    position_mm: [20.5, 19.5]
     rotation_deg: 0
     pads:
-      "1": "U1_UNUSED_OUT"
-      "2": "U1_UNUSED_OUT"
-      "3": "V_REF"
       "4": "GND"
       "5": "V_REF"
       "6": "V_CAP"
@@ -97,63 +94,63 @@ footprints:
     value: "5.1k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
-    position_mm: [12.5, 13.0]
-    rotation_deg: 90
+    position_mm: [12.0, 13.0]
+    rotation_deg: 270
     pads: {"1": "CC1", "2": "GND"}
 
   - ref: "R5"
     value: "5.1k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
-    position_mm: [12.5, 20.0]
-    rotation_deg: 90
+    position_mm: [12.0, 20.0]
+    rotation_deg: 270
     pads: {"1": "CC2", "2": "GND"}
 
   - ref: "C1"
     value: "100nF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
-    position_mm: [16.5, 16.5]
-    rotation_deg: 90
+    position_mm: [15.5, 16.5]
+    rotation_deg: 270
     pads: {"1": "5V", "2": "GND"}
 
   - ref: "R1"
     value: "10k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
-    position_mm: [27.5, 15.0]
-    rotation_deg: 90
+    position_mm: [28.0, 14.0]
+    rotation_deg: 270
     pads: {"1": "5V", "2": "V_REF"}
 
   - ref: "R2"
     value: "10k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
-    position_mm: [27.5, 19.5]
-    rotation_deg: 90
+    position_mm: [28.0, 19.5]
+    rotation_deg: 270
     pads: {"1": "V_REF", "2": "GND"}
 
   - ref: "R3"
     value: "10k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
-    position_mm: [27.5, 24.0]
-    rotation_deg: 90
+    position_mm: [25.2, 25.0]
+    rotation_deg: 0
     pads: {"1": "V_REF", "2": "OSC_OUT"}
 
   - ref: "C2"
-    value: "1uF"
+    value: "220pF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
-    position_mm: [27.5, 29.0]
-    rotation_deg: 90
+    position_mm: [25.2, 29.0]
+    rotation_deg: 270
     pads: {"1": "V_CAP", "2": "GND"}
 
   - ref: "C3"
     value: "10uF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
-    position_mm: [18.5, 31.0]
+    position_mm: [19.0, 29.0]
     rotation_deg: 0
     pads: {"1": "AUDIO_TIP", "2": "V_CAP"}
 
@@ -161,6 +158,6 @@ footprints:
     value: "10uF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
-    position_mm: [18.5, 35.5]
+    position_mm: [19.0, 34.5]
     rotation_deg: 0
     pads: {"1": "AUDIO_GND", "2": "GND"}
