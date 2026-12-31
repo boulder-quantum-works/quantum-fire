@@ -51,6 +51,9 @@ footprints:
     value: "USB-C"
     library: "Connector_USB"
     footprint: "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+    mpn: "USB4105-GF-A"
+    lcsc: "C3020560"
+    digikey: "2073-USB4105-GF-ACT-ND"
     position_mm: [3.2, 16.5]
     rotation_deg: 270
     pads:
@@ -80,6 +83,9 @@ footprints:
     value: "3.5mm"
     library: "Connector_Audio"
     footprint: "Jack_3.5mm_CUI_SJ1-3523N_Horizontal"
+    mpn: "SJ1-3523N"
+    lcsc: "C20182914"
+    digikey: "CP1-3523N-ND"
     position_mm: [7.0, 34.5]
     rotation_deg: 270
     pads:
@@ -91,6 +97,9 @@ footprints:
     value: "LM358"
     library: "Package_SO"
     footprint: "SOIC-8_3.9x4.9mm_P1.27mm"
+    mpn: "LM358DR"
+    lcsc: "C5423"
+    digikey: "296-LM358DRCT-ND"
     position_mm: [20.5, 19.5]
     rotation_deg: 0
     pads:
@@ -104,6 +113,9 @@ footprints:
     value: "5.1k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
+    mpn: "RC0603FR-075K1L"
+    lcsc: "C105580"
+    digikey: "311-5.10KHRCT-ND"
     position_mm: [11.5, 12.0]
     rotation_deg: 270
     pads: {"1": "CC1", "2": "GND"}
@@ -112,6 +124,9 @@ footprints:
     value: "5.1k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
+    mpn: "RC0603FR-075K1L"
+    lcsc: "C105580"
+    digikey: "311-5.10KHRCT-ND"
     position_mm: [11.5, 20.5]
     rotation_deg: 270
     pads: {"1": "CC2", "2": "GND"}
@@ -120,6 +135,9 @@ footprints:
     value: "100nF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
+    mpn: "CC0603KRX7R9BB104"
+    lcsc: "C14663"
+    digikey: "311-1344-1-ND"
     position_mm: [15.0, 14.5]
     rotation_deg: 270
     pads: {"1": "5V", "2": "GND"}
@@ -128,6 +146,9 @@ footprints:
     value: "10k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
+    mpn: "RC0603FR-0710KL"
+    lcsc: "C98220"
+    digikey: "311-10.0KHRCT-ND"
     position_mm: [28.0, 13.5]
     rotation_deg: 270
     pads: {"1": "5V", "2": "V_REF"}
@@ -136,6 +157,9 @@ footprints:
     value: "10k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
+    mpn: "RC0603FR-0710KL"
+    lcsc: "C98220"
+    digikey: "311-10.0KHRCT-ND"
     position_mm: [28.0, 19.5]
     rotation_deg: 270
     pads: {"1": "V_REF", "2": "GND"}
@@ -144,6 +168,9 @@ footprints:
     value: "10k"
     library: "Resistor_SMD"
     footprint: "R_0603_1608Metric"
+    mpn: "RC0603FR-0710KL"
+    lcsc: "C98220"
+    digikey: "311-10.0KHRCT-ND"
     position_mm: [25.2, 25.0]
     rotation_deg: 0
     pads: {"1": "V_REF", "2": "OSC_OUT"}
@@ -152,6 +179,9 @@ footprints:
     value: "220pF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
+    mpn: "CC0603JRNPO9BN221"
+    lcsc: "C106210"
+    digikey: "311-1073-1-ND"
     position_mm: [25.2, 29.0]
     rotation_deg: 270
     pads: {"1": "V_CAP", "2": "GND"}
@@ -160,6 +190,9 @@ footprints:
     value: "10uF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
+    mpn: "CL10A106KP8NNNC"
+    lcsc: "C19702"
+    digikey: "1276-1192-1-ND"
     position_mm: [18.5, 29.0]
     rotation_deg: 0
     pads: {"1": "AUDIO_TIP", "2": "V_CAP"}
@@ -168,6 +201,9 @@ footprints:
     value: "10uF"
     library: "Capacitor_SMD"
     footprint: "C_0603_1608Metric"
+    mpn: "CL10A106KP8NNNC"
+    lcsc: "C19702"
+    digikey: "1276-1192-1-ND"
     position_mm: [18.5, 34.5]
     rotation_deg: 0
     pads: {"1": "AUDIO_GND", "2": "GND"}

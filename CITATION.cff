@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software or hardware, please cite it using these metadata."
+type: software
+title: "Quantum Fire"
+authors:
+  - name: "Boulder Quantum Works"
+doi: 10.5281/zenodo.25818620
+repository-code: "https://github.com/boulder-quantum-works/quantum-fire"
+license: CC0-1.0

@@ -49,7 +49,7 @@ LAYER_MAP = {
     "F.Mask": pcbnew.F_Mask,
     "B.Mask": pcbnew.B_Mask,
     "F.SilkS": pcbnew.F_SilkS,
-    "B.SilkS": pcbnew.B_SilkS,
+    "B.SilkS": pcbnew.F_SilkS,
     "Edge.Cuts": pcbnew.Edge_Cuts,
 }
 
@@ -221,6 +221,8 @@ def add_interdigitated_sensors(board: pcbnew.BOARD, sensors_cfg: list[dict]) -> 
         footprint.SetReference(cfg.get("ref", "SENSOR1"))
         footprint.SetValue(cfg.get("value", "SENSOR"))
         footprint.SetPosition(pcbnew.VECTOR2I(to_kicad_units(center_x), to_kicad_units(center_y)))
+        footprint.SetExcludedFromPosFiles(True)
+        footprint.SetExcludedFromBOM(True)
         footprint.Reference().SetVisible(False)
         footprint.Value().SetVisible(False)
 
@@ -529,16 +531,36 @@ def apply_design_rules_and_save(board: pcbnew.BOARD, pcb_path: Path, card_cfg: d
 
 
 def export_bom(footprints_cfg: list[dict], csv_path: Path) -> None:
-    grouped: dict[tuple[str, str], list[str]] = {}
+    grouped: dict[tuple[str, str, str, str, str], list[str]] = {}
     for item in footprints_cfg:
-        key = (str(item.get("value", "")), str(item.get("footprint", "")))
+        key = (
+            str(item.get("value", "")),
+            str(item.get("footprint", "")),
+            str(item.get("mpn", "")),
+            str(item.get("lcsc", "")),
+            str(item.get("digikey", "")),
+        )
         grouped.setdefault(key, []).append(str(item.get("ref", "")))
 
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["Designator", "Value", "Footprint", "Quantity"])
-        for (value, footprint), refs in grouped.items():
-            writer.writerow([", ".join(refs), value, footprint, len(refs)])
+        writer.writerow(["Designator", "Value", "Footprint", "MPN", "LCSC", "DigiKey", "Quantity"])
+        for (value, footprint, mpn, lcsc, digikey), refs in grouped.items():
+            writer.writerow([", ".join(refs), value, footprint, mpn, lcsc, digikey, len(refs)])
+
+
+def export_cpl(footprints_cfg: list[dict], height_mm: float, csv_path: Path) -> None:
+    with csv_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        for item in footprints_cfg:
+            pos_x, pos_y = map(float, item["position_mm"])
+            # Convert KiCad top-left Y-down coordinates to standard bottom-left Y-up centroid coordinates
+            mid_x = round(pos_x, 4)
+            mid_y = round(height_mm - pos_y, 4)
+            rot = round(float(item.get("rotation_deg", 0.0)) % 360.0, 2)
+            layer = "Bottom" if item.get("side", "top").lower() == "bottom" else "Top"
+            writer.writerow([item["ref"], f"{mid_x}mm", f"{mid_y}mm", layer, rot])
 
 
 def style_svg_output(svg_path: Path, width_mm: float, height_mm: float, radius_mm: float) -> None:
@@ -610,7 +632,7 @@ def export_manufacturing_outputs(pcb_path: Path, name: str, width_mm: float, hei
         [
             cli, "pcb", "export", "gerbers",
             "-o", f"{gerber_dir}/",
-            "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts",
+            "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,F.Paste,B.Paste,Edge.Cuts",
             str(pcb_path),
         ],
         check=True,
@@ -678,6 +700,7 @@ def build(yaml_path: Path) -> None:
     add_copper_zones(board, config.get("copper_zones", []), width_mm, height_mm, radius_mm)
 
     export_bom(config.get("footprints", []), Path(f"{name}.csv"))
+    export_cpl(config.get("footprints", []), height_mm, Path(f"{name}-cpl.csv"))
     apply_design_rules_and_save(board, pcb_path, card, config.get("design_rules", {}))
     export_manufacturing_outputs(pcb_path, name, width_mm, height_mm, radius_mm)
 
