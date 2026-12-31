@@ -7,7 +7,7 @@ card:
   thickness_mm: 1.6
   solder_mask: black
   silkscreen: white
-  surface_finish: ENEPIG
+  surface_finish: ENIG
 
 design_rules:
   min_track_width_mm: 0.15

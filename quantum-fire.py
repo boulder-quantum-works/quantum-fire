@@ -50,10 +50,12 @@ LAYER_MAP = {
     "B.Mask": pcbnew.B_Mask,
     "F.SilkS": pcbnew.F_SilkS,
     "B.SilkS": pcbnew.F_SilkS,
+    "F.Paste": pcbnew.F_Paste,
+    "B.Paste": pcbnew.B_Paste,
     "Edge.Cuts": pcbnew.Edge_Cuts,
 }
 
-SVG_NS = "http://www." + "w3.org/2000/svg"
+SVG_NS = "http://www.w3.org/2000/svg"
 MASK_COLORS = {
     "black": "#141414",
     "green": "#008400",
@@ -65,7 +67,7 @@ COPPER_HEX = {"#840000", "#C83434", "#D00000"}
 GOLD_HEX = "#E5C138"
 CARD_BG_HEX = "#1A1A1A"
 
-CIRCLE_SEGMENTS = 24
+CIRCLE_SEGMENTS = 16
 CURVE_SEGMENTS = 24
 EDGE_WIDTH_MM = 0.15
 TEXT_THICKNESS_RATIO = 0.16
@@ -93,6 +95,17 @@ def find_footprint_dir() -> str:
     if not fp_dir:
         raise FileNotFoundError("KiCad footprints directory not found.")
     return fp_dir
+
+
+def create_initialized_board() -> pcbnew.BOARD:
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(2)
+    enabled = pcbnew.LSET()
+    for layer_id in LAYER_MAP.values():
+        enabled.AddLayer(layer_id)
+    board.SetEnabledLayers(enabled)
+    board.SetVisibleAlls()
+    return board
 
 
 def get_or_create_net(board: pcbnew.BOARD, net_name: str) -> pcbnew.NETINFO_ITEM:
@@ -220,6 +233,7 @@ def add_interdigitated_sensors(board: pcbnew.BOARD, sensors_cfg: list[dict]) -> 
         footprint = pcbnew.FOOTPRINT(board)
         footprint.SetReference(cfg.get("ref", "SENSOR1"))
         footprint.SetValue(cfg.get("value", "SENSOR"))
+        footprint.SetLayer(pcbnew.F_Cu)
         footprint.SetPosition(pcbnew.VECTOR2I(to_kicad_units(center_x), to_kicad_units(center_y)))
         footprint.SetExcludedFromPosFiles(True)
         footprint.SetExcludedFromBOM(True)
@@ -263,12 +277,22 @@ def add_text_labels(board: pcbnew.BOARD, labels_cfg: list[dict]) -> None:
         size_mm = float(cfg.get("size_mm", 1.8))
         layer_name = cfg.get("layer", "F.Cu")
         justify = justify_map.get(cfg.get("align", "center").lower(), pcbnew.GR_TEXT_H_ALIGN_CENTER)
-        target_layers = (pcbnew.F_Cu, pcbnew.F_Mask) if layer_name == "F.Cu" else (resolve_layer(layer_name),)
 
-        for layer in target_layers:
+        if layer_name == "F.Cu":
+            for layer in (pcbnew.F_Cu, pcbnew.F_Mask):
+                text_item = pcbnew.PCB_TEXT(board)
+                text_item.SetText(cfg["text"])
+                text_item.SetLayer(layer)
+                text_item.SetPosition(pcbnew.VECTOR2I(to_kicad_units(pos_x), to_kicad_units(pos_y)))
+                text_item.SetTextSize(pcbnew.VECTOR2I(to_kicad_units(size_mm), to_kicad_units(size_mm)))
+                text_item.SetTextThickness(to_kicad_units(size_mm * TEXT_THICKNESS_RATIO))
+                text_item.SetHorizJustify(justify)
+                text_item.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+                board.Add(text_item)
+        else:
             text_item = pcbnew.PCB_TEXT(board)
             text_item.SetText(cfg["text"])
-            text_item.SetLayer(layer)
+            text_item.SetLayer(resolve_layer(layer_name))
             text_item.SetPosition(pcbnew.VECTOR2I(to_kicad_units(pos_x), to_kicad_units(pos_y)))
             text_item.SetTextSize(pcbnew.VECTOR2I(to_kicad_units(size_mm), to_kicad_units(size_mm)))
             text_item.SetTextThickness(to_kicad_units(size_mm * TEXT_THICKNESS_RATIO))
@@ -370,6 +394,7 @@ def add_footprints(board: pcbnew.BOARD, footprints_cfg: list[dict]) -> None:
 
         footprint.SetReference(cfg.get("ref", "REF**"))
         footprint.SetValue(cfg.get("value", ""))
+        footprint.SetLayer(pcbnew.F_Cu)
         pos_x, pos_y = map(float, cfg["position_mm"])
         footprint.SetPosition(pcbnew.VECTOR2I(to_kicad_units(pos_x), to_kicad_units(pos_y)))
         footprint.SetOrientationDegrees(float(cfg.get("rotation_deg", 0.0)))
@@ -493,15 +518,18 @@ def apply_design_rules_and_save(board: pcbnew.BOARD, pcb_path: Path, card_cfg: d
     }
     project_path.write_text(json.dumps(project_data, indent=2), encoding="utf-8")
 
+
+def create_render_board_copy(pcb_path: Path, card_cfg: dict) -> Path:
+    thickness = float(card_cfg.get("thickness_mm", 1.6))
     dielectric = round(thickness - 0.07, 4)
     raw_mask = str(card_cfg.get("solder_mask", "black")).strip().lower()
     mask_color = MASK_COLORS.get(raw_mask, raw_mask)
-    finish = card_cfg.get("surface_finish", "ENEPIG")
+    finish = card_cfg.get("surface_finish", "ENIG")
 
     pcb_text = pcb_path.read_text(encoding="utf-8")
     match = re.search(r"^([ \t]*)\(setup\b", pcb_text, flags=re.MULTILINE)
     if not match:
-        raise ValueError("Missing (setup block in generated .kicad_pcb file")
+        return pcb_path
 
     indent = match.group(1)
     inner = indent + "\t"
@@ -517,7 +545,7 @@ def apply_design_rules_and_save(board: pcbnew.BOARD, pcb_path: Path, card_cfg: d
         f'{deep}(copper_finish "{finish}")',
         f"{inner})",
     ]
-    stackup_block = chr(10).join(stackup_lines)
+    stackup_block = "\n".join(stackup_lines)
 
     pcb_text = re.sub(r"\n[ \t]*\(stackup\b[\s\S]*?\n[ \t]*\)", "", pcb_text, count=1)
     pcb_text = re.sub(
@@ -527,7 +555,9 @@ def apply_design_rules_and_save(board: pcbnew.BOARD, pcb_path: Path, card_cfg: d
         count=1,
         flags=re.MULTILINE,
     )
-    pcb_path.write_text(pcb_text, encoding="utf-8")
+    render_pcb_path = pcb_path.with_name(f"{pcb_path.stem}-render.kicad_pcb")
+    render_pcb_path.write_text(pcb_text, encoding="utf-8")
+    return render_pcb_path
 
 
 def export_bom(footprints_cfg: list[dict], csv_path: Path) -> None:
@@ -555,7 +585,6 @@ def export_cpl(footprints_cfg: list[dict], height_mm: float, csv_path: Path) -> 
         writer.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for item in footprints_cfg:
             pos_x, pos_y = map(float, item["position_mm"])
-            # Convert KiCad top-left Y-down coordinates to standard bottom-left Y-up centroid coordinates
             mid_x = round(pos_x, 4)
             mid_y = round(height_mm - pos_y, 4)
             rot = round(float(item.get("rotation_deg", 0.0)) % 360.0, 2)
@@ -598,7 +627,7 @@ def style_svg_output(svg_path: Path, width_mm: float, height_mm: float, radius_m
     tree.write(svg_path, encoding="utf-8", xml_declaration=True)
 
 
-def verify_gerber_dimensions(gerber_dir: Path, name: str, expected_w: float, expected_h: float) -> None:
+def verify_gerber_outputs(gerber_dir: Path, name: str, expected_w: float, expected_h: float) -> None:
     job_file = gerber_dir / f"{name}-job.gbrjob"
     job_data = json.loads(job_file.read_text(encoding="utf-8"))
     size = job_data["GeneralSpecs"]["Size"]
@@ -607,39 +636,94 @@ def verify_gerber_dimensions(gerber_dir: Path, name: str, expected_w: float, exp
     if not (math.isclose(actual_w, expected_w, abs_tol=tolerance) and math.isclose(actual_h, expected_h, abs_tol=tolerance)):
         raise ValueError(f"Gerber size mismatch: expected {expected_w}x{expected_h} mm, got {actual_w}x{actual_h} mm")
 
+    f_cu = next(gerber_dir.glob("*F_Cu*"), None)
+    f_mask = next(gerber_dir.glob("*F_Mask*"), None)
+    if not f_cu or f_cu.stat().st_size < 1000:
+        raise RuntimeError(f"Top copper Gerber ({f_cu}) is missing or empty! Manufacturing aborted.")
+    if not f_mask or f_mask.stat().st_size < 500:
+        raise RuntimeError(f"Top solder mask Gerber ({f_mask}) is missing or empty! Manufacturing aborted.")
 
-def export_manufacturing_outputs(pcb_path: Path, name: str, width_mm: float, height_mm: float, radius_mm: float) -> None:
+
+def rename_gerbers_to_protel(gerber_dir: Path, name: str) -> None:
+    """Rename KiCad Gerber files to classic Protel extensions (.gtl, .gbl, etc.) so PCB manufacturer previewers parse every layer reliably."""
+    ext_map = {
+        "-F_Cu.gbr": ".gtl",
+        "-B_Cu.gbr": ".gbl",
+        "-F_Mask.gbr": ".gts",
+        "-B_Mask.gbr": ".gbs",
+        "-F_Silkscreen.gbr": ".gto",
+        "-F_SilkS.gbr": ".gto",
+        "-B_Silkscreen.gbr": ".gbo",
+        "-B_SilkS.gbr": ".gbo",
+        "-F_Paste.gbr": ".gtp",
+        "-B_Paste.gbr": ".gbp",
+        "-Edge_Cuts.gbr": ".gm1",
+        "-PTH.drl": "-PTH.drl",
+        "-NPTH.drl": "-NPTH.drl",
+    }
+    for file_path in list(gerber_dir.iterdir()):
+        if file_path.suffix == ".gbrjob" or "drl_map" in file_path.name:
+            file_path.unlink()
+            continue
+        for suffix, protel_ext in ext_map.items():
+            if file_path.name.endswith(suffix):
+                target = gerber_dir / f"{name}{protel_ext}"
+                if target != file_path:
+                    file_path.replace(target)
+                break
+
+
+def export_manufacturing_outputs(
+    pcb_path: Path,
+    card_cfg: dict,
+    name: str,
+    width_mm: float,
+    height_mm: float,
+    radius_mm: float,
+) -> None:
     cli = find_kicad_cli()
 
     print("Running DRC...")
     drc_report = Path(f"{name}-drc.json")
     subprocess.run(
-        [cli, "pcb", "drc", "--format", "json", "--severity-error", "-o", str(drc_report), str(pcb_path)],
-        check=False,
+        [cli, "pcb", "drc", "--format", "json", "--severity-error", "--exit-code-violations", "-o", str(drc_report), str(pcb_path)],
+        check=True,
     )
     drc_data = json.loads(drc_report.read_text(encoding="utf-8"))
     violations = drc_data.get("violations", [])
     unconnected = drc_data.get("unconnected_items", [])
-    print(f"DRC summary: {len(violations)} violation(s), {len(unconnected)} unconnected item(s)")
+    print(f"DRC passed: {len(violations)} violation(s), {len(unconnected)} unconnected item(s)")
 
     gerber_dir = Path("gerbers")
     if gerber_dir.exists():
         shutil.rmtree(gerber_dir)
     gerber_dir.mkdir()
 
-    print("Exporting Gerbers and drill files...")
+    print("Exporting Gerbers and Excellon drill files (Protel format for PCB manufacturer)...")
     subprocess.run(
         [
             cli, "pcb", "export", "gerbers",
             "-o", f"{gerber_dir}/",
             "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,F.Paste,B.Paste,Edge.Cuts",
+            "--subtract-soldermask",
+            "--disable-aperture-macros",
             str(pcb_path),
         ],
         check=True,
     )
-    subprocess.run([cli, "pcb", "export", "drill", "-o", f"{gerber_dir}/", str(pcb_path)], check=True)
+    subprocess.run(
+        [
+            cli, "pcb", "export", "drill",
+            "-o", f"{gerber_dir}/",
+            "--format", "excellon",
+            "--excellon-units", "mm",
+            str(pcb_path),
+        ],
+        check=True,
+    )
 
-    verify_gerber_dimensions(gerber_dir, name, width_mm, height_mm)
+    verify_gerber_outputs(gerber_dir, name, width_mm, height_mm)
+    rename_gerbers_to_protel(gerber_dir, name)
 
     with zipfile.ZipFile(f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for file_path in sorted(gerber_dir.iterdir()):
@@ -660,23 +744,29 @@ def export_manufacturing_outputs(pcb_path: Path, name: str, width_mm: float, hei
     )
     style_svg_output(svg_path, width_mm, height_mm, radius_mm)
 
-    print("Rendering 3D PNG...")
-    subprocess.run(
-        [
-            cli, "pcb", "render",
-            "-o", f"{name}.png",
-            "-w", "1920", "-h", "1440",
-            "--side", "top",
-            "--background", "opaque",
-            "--quality", "high",
-            "--use-board-stackup-colors",
-            "--floor", "--perspective",
-            "--rotate", "320,0,25",
-            str(pcb_path),
-        ],
-        check=True,
-    )
-    print("Build complete.")
+    print("Rendering 3D PNG with black solder mask and gold finish...")
+    render_pcb_path = create_render_board_copy(pcb_path, card_cfg)
+    try:
+        subprocess.run(
+            [
+                cli, "pcb", "render",
+                "-o", f"{name}.png",
+                "-w", "1920", "-h", "1440",
+                "--side", "top",
+                "--background", "opaque",
+                "--quality", "high",
+                "--use-board-stackup-colors",
+                "--floor", "--perspective",
+                "--rotate", "320,0,25",
+                str(render_pcb_path),
+            ],
+            check=True,
+        )
+    finally:
+        if render_pcb_path != pcb_path and render_pcb_path.exists():
+            render_pcb_path.unlink()
+
+    print(f"Build complete. Ready for PCB manufacturer upload: {name}.zip")
 
 
 def build(yaml_path: Path) -> None:
@@ -688,7 +778,7 @@ def build(yaml_path: Path) -> None:
     radius_mm = float(card.get("corner_radius_mm", 3.0))
     pcb_path = Path(card.get("output_pcb", f"{name}.kicad_pcb"))
 
-    board = pcbnew.BOARD()
+    board = create_initialized_board()
     add_board_outline(board, width_mm, height_mm, radius_mm)
     add_qr_codes(board, config.get("qr_codes", []))
     add_svg_logos(board, config.get("svg_logos", []))
@@ -699,10 +789,10 @@ def build(yaml_path: Path) -> None:
     add_vias(board, config.get("vias", []))
     add_copper_zones(board, config.get("copper_zones", []), width_mm, height_mm, radius_mm)
 
-    export_bom(config.get("footprints", []), Path(f"{name}.csv"))
+    export_bom(config.get("footprints", []), Path(f"{name}-bom.csv"))
     export_cpl(config.get("footprints", []), height_mm, Path(f"{name}-cpl.csv"))
     apply_design_rules_and_save(board, pcb_path, card, config.get("design_rules", {}))
-    export_manufacturing_outputs(pcb_path, name, width_mm, height_mm, radius_mm)
+    export_manufacturing_outputs(pcb_path, card, name, width_mm, height_mm, radius_mm)
 
 
 if __name__ == "__main__":
