@@ -399,6 +399,11 @@ def add_footprints(board: pcbnew.BOARD, footprints_cfg: list[dict]) -> None:
         footprint.SetPosition(pcbnew.VECTOR2I(to_kicad_units(pos_x), to_kicad_units(pos_y)))
         footprint.SetOrientationDegrees(float(cfg.get("rotation_deg", 0.0)))
 
+        if cfg.get("exclude_from_bom") or cfg.get("library") == "TestPoint":
+            footprint.SetExcludedFromBOM(True)
+        if cfg.get("exclude_from_pos") or cfg.get("library") == "TestPoint":
+            footprint.SetExcludedFromPosFiles(True)
+
         ref_field = footprint.Reference()
         val_field = footprint.Value()
         val_field.SetLayer(pcbnew.F_SilkS)
@@ -560,9 +565,19 @@ def create_render_board_copy(pcb_path: Path, card_cfg: dict) -> Path:
     return render_pcb_path
 
 
+def is_assembled_part(item: dict) -> bool:
+    if item.get("exclude_from_bom") or item.get("exclude_from_pos"):
+        return False
+    if item.get("library") == "TestPoint":
+        return False
+    return bool(item.get("mpn") or item.get("lcsc") or item.get("digikey"))
+
+
 def export_bom(footprints_cfg: list[dict], csv_path: Path) -> None:
     grouped: dict[tuple[str, str, str, str, str], list[str]] = {}
     for item in footprints_cfg:
+        if not is_assembled_part(item):
+            continue
         key = (
             str(item.get("value", "")),
             str(item.get("footprint", "")),
@@ -584,6 +599,8 @@ def export_cpl(footprints_cfg: list[dict], height_mm: float, csv_path: Path) -> 
         writer = csv.writer(handle)
         writer.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for item in footprints_cfg:
+            if not is_assembled_part(item):
+                continue
             pos_x, pos_y = map(float, item["position_mm"])
             mid_x = round(pos_x, 4)
             mid_y = round(height_mm - pos_y, 4)
