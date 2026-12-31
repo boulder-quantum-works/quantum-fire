@@ -38,7 +38,7 @@ text_labels:
     align: center
   - text: "BOULDER QUANTUM WORKS"
     layer: F.Cu
-    position_mm: [47.5, 46.2]
+    position_mm: [47.5, 46.5]
     size_mm: 2.3
   - text: "SENSOR"
     layer: F.SilkS
@@ -46,8 +46,8 @@ text_labels:
     size_mm: 1.4
   - text: "https://doi.org/10.5281/zenodo.25818620"
     layer: F.Cu
-    position_mm: [48.5, 41.8]
-    size_mm: 1.5
+    position_mm: [47.5, 42.3]
+    size_mm: 1.85
     align: center
     
 interdigitated_sensors:
