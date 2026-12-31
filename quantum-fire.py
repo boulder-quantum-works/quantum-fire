@@ -49,7 +49,7 @@ LAYER_MAP = {
     "F.Mask": pcbnew.F_Mask,
     "B.Mask": pcbnew.B_Mask,
     "F.SilkS": pcbnew.F_SilkS,
-    "B.SilkS": pcbnew.F_SilkS,
+    "B.SilkS": pcbnew.B_SilkS,
     "F.Paste": pcbnew.F_Paste,
     "B.Paste": pcbnew.B_Paste,
     "Edge.Cuts": pcbnew.Edge_Cuts,
