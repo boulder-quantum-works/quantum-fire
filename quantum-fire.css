@@ -1,93 +1,145 @@
-a{
-    color:blue;
-}
-body{
-    overflow:hidden;
-    font-family:Arial;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-input{
- width:4em;
-}
-.element{
-    width:30px;
-}
-#editor{
-    position:absolute;  
-    left:10px;
-    bottom:10px;
-    display:none;
-}
-#scroll{
-    position:absolute;
-    right:0px;
-    bottom:0px;
-    padding:1em 1em 1em 1em;
-    overflow:scroll;
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
 }
 
-#scroll img{
-    max-width:80%;
-    display:block;
-    margin:auto;
-    margin-top:1em;
-    border:solid;
+#p5-canvas-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
 }
-#prevlink{
-    position:absolute;
-    left:0px;
-    top:0px;
-    width:100px;
+
+#plots, #scroll {
+  position: fixed;
+  display: flex;
+  gap: 16px;
+  padding: 12px;
 }
-#prevlink img{
-    width:100%;
+
+.imagebox {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid black;
+  border-radius: 8px;
+  padding: 8px;
+  background: white;
 }
-#nextlink{
-    position:absolute;
-    right:0px;
-    top:0px;
-    width:100px;
+
+#plots img, #scroll img {
+  display: block;
 }
-#nextlink img{
-    width:100%;
+
+.filelabel {
+  display: none;
 }
-main{
-    position:absolute;
+
+#postbutton {
+  width: 6em;
+  padding: 4px 0;
+  text-align: center;
+  border: 3px solid black;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: center;
 }
-.filelabel{
-    display:none;
+
+.button:hover {
+  background: green;
 }
-#postbutton{
-    width:6em;
-    text-align:center;
-    border:solid;
-    border-width:4px;
-    border-radius:10px;
-    display:block;
-    margin:auto;
+
+.button:active {
+  background: yellow;
 }
-.button{
-    cursor:pointer;
+
+.deletespan {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: red;
+  background: white;
+  border: 2px solid red;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 6px;
+  padding: 2px 6px;
+  cursor: pointer;
 }
-.button:hover{
-    background-color:green;
+
+.deletespan:hover {
+  background: #ff000080;
 }
-.button:active{
-    background-color:yellow;
+
+@media (orientation: landscape) {
+  #plots, #scroll {
+    top: 0;
+    bottom: auto;
+    width: calc((100vw - 100vh) / 2);
+    height: 100vh;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #plots {
+    right: 0;
+    left: auto;
+  }
+
+  #scroll {
+    left: 0;
+    right: auto;
+  }
+
+  #plots img, #scroll img {
+    max-width: 85%;
+    height: auto;
+  }
 }
-.deletespan{
-    color:red;
-    border:solid;
-    border-color:red;
-    font-size:20px;
-    border-radius:10px;
-    padding: 5px 5px 5px 5px;
-    cursor:pointer;
-    position:relative;
-    top:50px;
-    left:75%;
-    
-}
-.deletespan:hover{
-    background-color:#ff000080;
+
+@media (orientation: portrait) {
+  #plots, #scroll {
+    left: 0;
+    right: auto;
+    width: 100vw;
+    height: calc((100vh - 100vw) / 2);
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+  }
+
+  #plots {
+    bottom: 0;
+    top: auto;
+  }
+
+  #scroll {
+    top: 0;
+    bottom: auto;
+  }
+
+  .imagebox {
+    height: 100%;
+  }
+
+  #plots img, #scroll img {
+    height: 100%;
+    width: auto;
+  }
 }
