@@ -18,6 +18,9 @@ Cards are fabricated and assembled at [PCBWay.com](https://pcbway.com/) with the
  - [quantum-fire.py](quantum-fire.py)
  - [quantum-fire.json](quantum-fire.json)
  - [quantum-fire.php](quantum-fire.php)
+ - [quantum-fire.html](quantum-fire.html)
+ - [quantum-fire.js](quantum-fire.js)
+ - [quantum-fire.css](quantum-fire.css)
  
  # Free Technology Stack
  

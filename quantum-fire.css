@@ -1,0 +1,93 @@
+a{
+    color:blue;
+}
+body{
+    overflow:hidden;
+    font-family:Arial;
+}
+
+input{
+ width:4em;
+}
+.element{
+    width:30px;
+}
+#editor{
+    position:absolute;  
+    left:10px;
+    bottom:10px;
+    display:none;
+}
+#scroll{
+    position:absolute;
+    right:0px;
+    bottom:0px;
+    padding:1em 1em 1em 1em;
+    overflow:scroll;
+}
+
+#scroll img{
+    max-width:80%;
+    display:block;
+    margin:auto;
+    margin-top:1em;
+    border:solid;
+}
+#prevlink{
+    position:absolute;
+    left:0px;
+    top:0px;
+    width:100px;
+}
+#prevlink img{
+    width:100%;
+}
+#nextlink{
+    position:absolute;
+    right:0px;
+    top:0px;
+    width:100px;
+}
+#nextlink img{
+    width:100%;
+}
+main{
+    position:absolute;
+}
+.filelabel{
+    display:none;
+}
+#postbutton{
+    width:6em;
+    text-align:center;
+    border:solid;
+    border-width:4px;
+    border-radius:10px;
+    display:block;
+    margin:auto;
+}
+.button{
+    cursor:pointer;
+}
+.button:hover{
+    background-color:green;
+}
+.button:active{
+    background-color:yellow;
+}
+.deletespan{
+    color:red;
+    border:solid;
+    border-color:red;
+    font-size:20px;
+    border-radius:10px;
+    padding: 5px 5px 5px 5px;
+    cursor:pointer;
+    position:relative;
+    top:50px;
+    left:75%;
+    
+}
+.deletespan:hover{
+    background-color:#ff000080;
+}
