@@ -1,3 +1,8 @@
+localhost = false;
+
+if(window.location.href.includes("localhost") == true){
+    localhost = true;
+}
 
 var soundFile, mic, fft;
 
@@ -128,6 +133,9 @@ function draw(){
   
    frameIndex++;
    if(frameIndex > width){
+       if(localhost){
+           post();
+       }
        frameIndex = 0;
        //background(255);
    }

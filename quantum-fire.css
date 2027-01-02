@@ -140,6 +140,7 @@ body {
 
   #plots img, #scroll img {
     height: 100%;
+    max-width: 85%;
     width: auto;
   }
 }
