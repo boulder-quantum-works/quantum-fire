@@ -1,5 +1,7 @@
 # [quantum-fire](https://github.com/boulder-quantum-works/quantum-fire/)
 
+# [doi.org/10.5281/zenodo.25818620](https://doi.org/10.5281/zenodo.25818620)
+
 
 Quantum Fire uses [soot](https://en.wikipedia.org/wiki/Soot) from a flame to generate sound via a [relaxation oscillator](https://en.wikipedia.org/wiki/Relaxation_oscillator) built with an [LM358](https://en.wikipedia.org/wiki/LM358) [operational amplifier](https://en.wikipedia.org/wiki/Operational_amplifier).  The circuit is based on the [SlimeZistor](https://github.com/lafelabs/slimezistor), which was built using cardboard trash.  This version is built entirely via [Free Software](https://en.wikipedia.org/wiki/Free_and_open-source_software) automation work flows using the [Python programming language](https://en.wikipedia.org/wiki/Python_(programming_language)). 
 
@@ -31,5 +33,5 @@ Cards are fabricated and assembled at [PCBWay.com](https://pcbway.com/) with the
 - [HTML](https://en.wikipedia.org/wiki/HTML)/[CSS](https://en.wikipedia.org/wiki/CSS)/[JavaScript](https://en.wikipedia.org/wiki/JavaScript)/[PHP](https://en.wikipedia.org/wiki/PHP)/[JSON](https://en.wikipedia.org/wiki/JSON)
 
 
-# [Quantum Fire digital object identifier](https://doi.org/10.5281/zenodo.25818620)
+![](quantumfire.art-qrcode.png)
 
