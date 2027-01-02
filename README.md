@@ -33,5 +33,5 @@ Cards are fabricated and assembled at [PCBWay.com](https://pcbway.com/) with the
 - [HTML](https://en.wikipedia.org/wiki/HTML)/[CSS](https://en.wikipedia.org/wiki/CSS)/[JavaScript](https://en.wikipedia.org/wiki/JavaScript)/[PHP](https://en.wikipedia.org/wiki/PHP)/[JSON](https://en.wikipedia.org/wiki/JSON)
 
 
-![](quantumfire.art-qrcode.png)
+[![](quantumfire.art-qrcode.png)](https://quantumfire.art)
 
